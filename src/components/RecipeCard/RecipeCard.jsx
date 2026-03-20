@@ -1,12 +1,10 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import FavoriteButton from '../FavoriteButton/FavoriteButton.jsx'
 import styles from './RecipeCard.module.css'
 
-export default function RecipeCard({ recipe }) {
-  const [pinned, setPinned] = useState(false)
-
+export default function RecipeCard({ recipe, isFavorite, onToggleFavorite }) {
   return (
-    <article className={`${styles.card} ${pinned ? styles.pinned : ''}`}>
+    <article className={styles.card}>
       <Link className={styles.link} to={`/recipe/${recipe.id}`}>
         <img
           className={styles.image}
@@ -20,13 +18,10 @@ export default function RecipeCard({ recipe }) {
         </div>
       </Link>
       <div className={styles.footer}>
-        <button
-          type="button"
-          className={styles.pin}
-          onClick={() => setPinned((p) => !p)}
-        >
-          {pinned ? 'Unpin' : 'Pin'}
-        </button>
+        <FavoriteButton
+          isFavorite={isFavorite}
+          onToggle={onToggleFavorite}
+        />
       </div>
     </article>
   )

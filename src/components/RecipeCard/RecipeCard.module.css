@@ -23,11 +23,6 @@
   outline-offset: 2px;
 }
 
-.card.pinned {
-  border-color: #2d6a4f;
-  box-shadow: 0 0 0 2px rgb(45 106 79 / 0.35);
-}
-
 .image {
   width: 100%;
   aspect-ratio: 4 / 3;

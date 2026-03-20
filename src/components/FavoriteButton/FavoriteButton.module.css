@@ -1,0 +1,26 @@
+.btn {
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid #c9c2b6;
+  background: #faf8f5;
+  color: #2a2620;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #f0ebe3;
+}
+
+.btn:focus-visible {
+  outline: 2px solid #6b645a;
+  outline-offset: 2px;
+}
+
+.btn.active {
+  border-color: #2d6a4f;
+  background: #e8f0ec;
+  color: #1b4332;
+}

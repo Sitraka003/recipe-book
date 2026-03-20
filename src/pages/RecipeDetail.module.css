@@ -5,6 +5,11 @@
 }
 
 .toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
   padding: 1rem 1.25rem;
   border-bottom: 1px solid #e2ddd4;
   background: #fff;
@@ -128,4 +133,36 @@
 
 .steps li {
   margin-bottom: 0.5rem;
+}
+
+.stepSearchLabel {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #5c5348;
+  margin-bottom: 0.35rem;
+}
+
+.stepSearchInput {
+  font: inherit;
+  font-size: 0.95rem;
+  width: 100%;
+  max-width: 22rem;
+  padding: 0.45rem 0.6rem;
+  margin-bottom: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #c9c2b6;
+  background: #fff;
+}
+
+.stepSearchInput:focus {
+  outline: none;
+  border-color: #6b645a;
+  box-shadow: 0 0 0 2px rgb(107 100 90 / 0.2);
+}
+
+.noSteps {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #6b645a;
 }

@@ -2,7 +2,7 @@
 
 ## What you are building
 
-A recipe book web application built with pure React (Vite) and CSS Modules. The app allows users to browse recipes loaded from a local JSON file, search by name, filter by ingredient, view a recipe in detail, and save or remove favourites.
+A recipe book web application built with pure React (Vite) and CSS Modules. The app allows users to browse recipes loaded from a local JSON file, search by name, filter by ingredient, view a recipe in detail, and save or remove favorites.
 
 This project is structured as a learning example. Build it feature by feature, in the order of the blocks below. Each block maps to a specific set of React concepts. Do not skip ahead or merge blocks together.
 
@@ -25,12 +25,14 @@ src/
 ├── data/
 │   └── recipes.json
 ├── hooks/
-│   └── useFavourites.js
+│   └── useFavorites.js
 ├── pages/
 │   ├── Home.jsx
 │   ├── Home.module.css
 │   ├── RecipeDetail.jsx
-│   └── RecipeDetail.module.css
+│   ├── RecipeDetail.module.css
+│   ├── NotFound.jsx
+│   └── NotFound.module.css
 ├── components/
 │   ├── RecipeCard/
 │   │   ├── RecipeCard.jsx
@@ -44,11 +46,10 @@ src/
 │   ├── IngredientFilter/
 │   │   ├── IngredientFilter.jsx
 │   │   └── IngredientFilter.module.css
-│   └── FavouriteButton/
-│       ├── FavouriteButton.jsx
-│       └── FavouriteButton.module.css
+│   └── FavoriteButton/
+│       ├── FavoriteButton.jsx
+│       └── FavoriteButton.module.css
 ├── App.jsx
-├── App.module.css
 └── main.jsx
 ```
 
@@ -93,7 +94,7 @@ Requirements for the dataset:
 *Concepts covered: async/await, array methods, components, JSX*
 
 **What to build:**
-- Initialise the Vite + React project
+- Initialize the Vite + React project
 - Create `recipes.json` with the full dataset
 - Create `App.jsx` that imports the JSON directly and passes it down as props
 - Create a `RecipeList` component that receives the recipes array and renders a `RecipeCard` for each one using `.map()`
@@ -198,26 +199,26 @@ import { Routes, Route } from 'react-router-dom'
 
 ---
 
-### Block 5 — Favourites with useRef and useMemo
+### Block 5 — Favorites with useRef and useMemo
 *Concepts covered: useRef, useMemo, controlled forms*
 
 **What to build:**
-- A favourite toggle on each `RecipeCard` and on the `RecipeDetail` page
-- Favourites are stored in `localStorage` and persist across page reloads
-- A "Show favourites only" toggle on the home page that filters the list to favourited recipes only
+- A favorite toggle on each `RecipeCard` and on the `RecipeDetail` page
+- Favorites are stored in `localStorage` and persist across page reloads
+- A "Show favorites only" toggle on the home page that filters the list to favorited recipes only
 - A search input on the `RecipeDetail` page that filters the steps list — use `useRef` to focus it automatically on mount
 
 **useMemo for filtering:**
 
-The combined filter (search + ingredients + favourites) must be memoised:
+The combined filter (search + ingredients + favorites) must be memoized:
 
 ```js
 const filtered = useMemo(() => {
   return recipes
     .filter(r => r.name.toLowerCase().includes(searchText.toLowerCase()))
     .filter(r => selectedIngredients.every(i => r.ingredients.includes(i)))
-    .filter(r => showFavouritesOnly ? favourites.includes(r.id) : true)
-}, [recipes, searchText, selectedIngredients, showFavouritesOnly, favourites])
+    .filter(r => showFavoritesOnly ? favorites.includes(r.id) : true)
+}, [recipes, searchText, selectedIngredients, showFavoritesOnly, favorites])
 ```
 
 **useRef for auto-focus:**
@@ -230,10 +231,10 @@ useEffect(() => {
 ```
 
 **Constraints:**
-- Favourites state is an array of recipe ids: `['1', '4', '7']`
-- Initialise from localStorage: `JSON.parse(localStorage.getItem('favourites')) ?? []`
-- Persist to localStorage in a `useEffect` that runs whenever `favourites` changes
-- `FavouriteButton` receives `isFavourite` (boolean) and `onToggle` (function) as props — it holds no state
+- Favorites state is an array of recipe ids: `['1', '4', '7']`
+- Initialize from localStorage using a safe parse, e.g. `JSON.parse(localStorage.getItem('favorites') ?? '[]')` (so a missing key does not pass `null` into `JSON.parse`)
+- Persist to localStorage in a `useEffect` that runs whenever `favorites` changes
+- `FavoriteButton` receives `isFavorite` (boolean) and `onToggle` (function) as props — it holds no state
 
 ---
 
@@ -241,35 +242,35 @@ useEffect(() => {
 *Concepts covered: custom hooks, controlled forms, event handling*
 
 **What to build:**
-- Extract all favourites logic into a custom hook `useFavourites`
+- Extract all favorites logic into a custom hook `useFavorites`
 - A form on the home page to add a new recipe to the list
 
-**useFavourites hook:**
+**useFavorites hook:**
 
 ```js
-// src/hooks/useFavourites.js
+// src/hooks/useFavorites.js
 import { useState, useEffect } from 'react'
 
-export function useFavourites() {
-  const [favourites, setFavourites] = useState(
-    () => JSON.parse(localStorage.getItem('favourites')) ?? []
+export function useFavorites() {
+  const [favorites, setFavorites] = useState(
+    () => JSON.parse(localStorage.getItem('favorites') ?? '[]')
   )
 
   useEffect(() => {
-    localStorage.setItem('favourites', JSON.stringify(favourites))
-  }, [favourites])
+    localStorage.setItem('favorites', JSON.stringify(favorites))
+  }, [favorites])
 
-  function toggleFavourite(id) {
-    setFavourites(prev =>
+  function toggleFavorite(id) {
+    setFavorites(prev =>
       prev.includes(id) ? prev.filter(f => f !== id) : [...prev, id]
     )
   }
 
-  function isFavourite(id) {
-    return favourites.includes(id)
+  function isFavorite(id) {
+    return favorites.includes(id)
   }
 
-  return { favourites, toggleFavourite, isFavourite }
+  return { favorites, toggleFavorite, isFavorite }
 }
 ```
 
@@ -304,5 +305,5 @@ export function useFavourites() {
 | 2 | Reconciliation, the key prop, why index keys break diffing |
 | 3 | useState, controlled inputs, event handling, derived state vs stored state |
 | 4 | React Router v6, dynamic segments, useParams, useNavigate, Link |
-| 5 | useRef for DOM access, useMemo for memoised filtering, useEffect for persistence |
+| 5 | useRef for DOM access, useMemo for memoized filtering, useEffect for persistence |
 | 6 | Custom hooks as logic extraction, controlled forms end-to-end |

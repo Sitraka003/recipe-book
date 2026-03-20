@@ -1,21 +1,31 @@
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import styles from './Home.module.css'
 import RecipeList from '../components/RecipeList/RecipeList.jsx'
 import SearchBar from '../components/SearchBar/SearchBar.jsx'
 import IngredientFilter from '../components/IngredientFilter/IngredientFilter.jsx'
 
-export default function Home({ recipes }) {
+export default function Home({ recipes, favorites, onToggleFavorite }) {
   const [orderedRecipes, setOrderedRecipes] = useState(recipes)
   const [searchText, setSearchText] = useState('')
   const [selectedIngredients, setSelectedIngredients] = useState([])
+  const [showFavoritesOnly, setShowFavoritesOnly] = useState(false)
 
   const allIngredients = [...new Set(recipes.flatMap((r) => r.ingredients))].sort()
 
-  const filteredRecipes = orderedRecipes
-    .filter((r) => r.name.toLowerCase().includes(searchText.toLowerCase()))
-    .filter((r) =>
-      selectedIngredients.every((i) => r.ingredients.includes(i))
-    )
+  const filteredRecipes = useMemo(() => {
+    return orderedRecipes
+      .filter((r) => r.name.toLowerCase().includes(searchText.toLowerCase()))
+      .filter((r) =>
+        selectedIngredients.every((i) => r.ingredients.includes(i))
+      )
+      .filter((r) => (showFavoritesOnly ? favorites.includes(r.id) : true))
+  }, [
+    orderedRecipes,
+    searchText,
+    selectedIngredients,
+    showFavoritesOnly,
+    favorites,
+  ])
 
   function handleToggleOrder() {
     setOrderedRecipes((prev) => [...prev].reverse())
@@ -46,6 +56,15 @@ export default function Home({ recipes }) {
       <main className={styles.main}>
         <section className={styles.filters} aria-label="Search and filter">
           <SearchBar value={searchText} onChange={setSearchText} />
+          <label className={styles.favoritesOnly}>
+            <input
+              type="checkbox"
+              className={styles.favoritesCheckbox}
+              checked={showFavoritesOnly}
+              onChange={(e) => setShowFavoritesOnly(e.target.checked)}
+            />
+            Show favorites only
+          </label>
           <IngredientFilter
             ingredients={allIngredients}
             selectedIngredients={selectedIngredients}
@@ -55,7 +74,11 @@ export default function Home({ recipes }) {
         {filteredRecipes.length === 0 ? (
           <p className={styles.empty}>No recipes match your filters.</p>
         ) : (
-          <RecipeList recipes={filteredRecipes} />
+          <RecipeList
+            recipes={filteredRecipes}
+            favorites={favorites}
+            onToggleFavorite={onToggleFavorite}
+          />
         )}
       </main>
     </div>
