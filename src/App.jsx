@@ -1,24 +1,12 @@
-import { useState, useEffect } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import recipes from './data/recipes.json'
+import { useFavorites } from './hooks/useFavorites.js'
 import Home from './pages/Home.jsx'
 import RecipeDetail from './pages/RecipeDetail.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 export default function App() {
-  const [favorites, setFavorites] = useState(
-    () => JSON.parse(localStorage.getItem('favorites') ?? '[]')
-  )
-
-  useEffect(() => {
-    localStorage.setItem('favorites', JSON.stringify(favorites))
-  }, [favorites])
-
-  function toggleFavorite(id) {
-    setFavorites((prev) =>
-      prev.includes(id) ? prev.filter((f) => f !== id) : [...prev, id]
-    )
-  }
+  const { favorites, toggleFavorite } = useFavorites()
 
   return (
     <Routes>
