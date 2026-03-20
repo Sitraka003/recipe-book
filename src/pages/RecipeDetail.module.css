@@ -1,0 +1,131 @@
+.page {
+  min-height: 100vh;
+  background: #f6f4f1;
+  color: #1a1a1a;
+}
+
+.toolbar {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #e2ddd4;
+  background: #fff;
+}
+
+.back {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid #c9c2b6;
+  background: #fff;
+  color: #2a2620;
+  cursor: pointer;
+}
+
+.back:hover {
+  background: #f6f4f1;
+}
+
+.back:focus-visible {
+  outline: 2px solid #6b645a;
+  outline-offset: 2px;
+}
+
+.main {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 2.5rem;
+}
+
+.notFound {
+  margin: 0;
+  padding: 2rem 0;
+  text-align: center;
+  font-size: 1.05rem;
+  color: #6b645a;
+}
+
+.article {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e8e3da;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+}
+
+.hero {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.content {
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+
+.title {
+  margin: 0 0 0.75rem;
+  font-size: 1.65rem;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #5c5348;
+  background: #f0ebe3;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+}
+
+.duration {
+  font-size: 0.95rem;
+  color: #6b645a;
+}
+
+.section {
+  margin-top: 1.25rem;
+}
+
+.sectionTitle {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #5c5348;
+}
+
+.ingredients {
+  margin: 0;
+  padding-left: 1.25rem;
+  line-height: 1.5;
+}
+
+.ingredients li {
+  text-transform: capitalize;
+  margin-bottom: 0.25rem;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.35rem;
+  line-height: 1.55;
+}
+
+.steps li {
+  margin-bottom: 0.5rem;
+}
