@@ -1,0 +1,40 @@
+.statusScreen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem;
+  background: #f6f4f1;
+  color: #1a1a1a;
+  text-align: center;
+}
+
+.statusText {
+  margin: 0;
+  max-width: 22rem;
+  line-height: 1.5;
+  color: #6b645a;
+}
+
+.retry {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid #c9c2b6;
+  background: #fff;
+  color: #2a2620;
+  cursor: pointer;
+}
+
+.retry:hover {
+  background: #f0ebe3;
+}
+
+.retry:focus-visible {
+  outline: 2px solid #6b645a;
+  outline-offset: 2px;
+}

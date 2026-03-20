@@ -5,8 +5,8 @@ import styles from './AddRecipePage.module.css'
 export default function AddRecipePage({ onAddRecipe }) {
   const navigate = useNavigate()
 
-  function handleAddRecipe(recipe) {
-    onAddRecipe(recipe)
+  async function handleAddRecipe(recipe) {
+    await onAddRecipe(recipe)
     navigate('/')
   }
 

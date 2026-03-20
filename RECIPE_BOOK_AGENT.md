@@ -21,6 +21,9 @@ This project is structured as a learning example. Build it feature by feature, i
 ## Project structure
 
 ```
+server/
+├── index.js
+└── data.json
 src/
 ├── data/
 │   └── recipes.json
@@ -289,6 +292,27 @@ export function useFavorites() {
 
 ---
 
+### Block 7 — Express API and `data.json`
+*Concepts covered: HTTP APIs, JSON persistence, `fetch`, dev proxy*
+
+**What to build:**
+- A small **Express** server that reads and writes **`server/data.json`** (same recipe shape as `recipes.json`)
+- **GET `/api/recipes`** — return all recipes
+- **GET `/api/recipes/:id`** — return one recipe by `id`, or **404** JSON if missing
+- **POST `/api/recipes`** — create a recipe (validate at least `name` and non-empty `ingredients` array), assign a new `id`, **prepend** to the stored list, persist to disk, respond with **201** and the created object
+- **Vite dev proxy** — forward `/api` to the Express port so the React app can use `fetch('/api/...')` without CORS issues during development
+
+**How to run:**
+- API only: `npm run server` (default port **3001**)
+- Front-end + API together: `npm run dev:all`
+- Front-end alone still uses `npm run dev` — you must run the server separately or loading recipes will fail (the app shows a retry screen)
+
+**Constraints:**
+- Do not put API route handlers inside the Vite/React bundle — keep them in **`server/index.js`**
+- Persist changes with **`fs`** (e.g. `fs.promises.readFile` / `writeFile`) so reloads keep new recipes
+
+---
+
 ## Code style rules
 
 - One component per file — no exceptions
@@ -312,3 +336,4 @@ export function useFavorites() {
 | 4 | React Router v6, dynamic segments, useParams, useNavigate, Link |
 | 5 | useRef for DOM access, useMemo for memoized filtering, useEffect for persistence |
 | 6 | Custom hooks as logic extraction, controlled forms end-to-end |
+| 7 | Express REST API, JSON file persistence, fetch + Vite proxy |

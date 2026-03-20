@@ -9,7 +9,7 @@ export default function AddRecipeForm({ onAddRecipe }) {
   const [stepsText, setStepsText] = useState('')
   const [error, setError] = useState('')
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
 
     const trimmedName = name.trim()
@@ -35,15 +35,21 @@ export default function AddRecipeForm({ onAddRecipe }) {
       ? durationNum
       : 0
 
-    onAddRecipe({
-      id: Date.now().toString(),
-      name: trimmedName,
-      category: category.trim() || 'Other',
-      ingredients,
-      steps: steps.length > 0 ? steps : ['(No steps yet.)'],
-      duration: durationMinutes,
-      image: 'https://placehold.co/400x300?text=Recipe',
-    })
+    try {
+      await onAddRecipe({
+        name: trimmedName,
+        category: category.trim() || 'Other',
+        ingredients,
+        steps: steps.length > 0 ? steps : ['(No steps yet.)'],
+        duration: durationMinutes,
+        image: 'https://placehold.co/400x300?text=Recipe',
+      })
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : 'Could not save recipe. Try again.'
+      )
+      return
+    }
 
     setName('')
     setCategory('')
