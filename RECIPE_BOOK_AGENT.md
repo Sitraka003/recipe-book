@@ -32,7 +32,9 @@ src/
 │   ├── RecipeDetail.jsx
 │   ├── RecipeDetail.module.css
 │   ├── NotFound.jsx
-│   └── NotFound.module.css
+│   ├── NotFound.module.css
+│   ├── AddRecipePage.jsx
+│   └── AddRecipePage.module.css
 ├── components/
 │   ├── RecipeCard/
 │   │   ├── RecipeCard.jsx
@@ -46,9 +48,12 @@ src/
 │   ├── IngredientFilter/
 │   │   ├── IngredientFilter.jsx
 │   │   └── IngredientFilter.module.css
-│   └── FavoriteButton/
-│       ├── FavoriteButton.jsx
-│       └── FavoriteButton.module.css
+│   ├── FavoriteButton/
+│   │   ├── FavoriteButton.jsx
+│   │   └── FavoriteButton.module.css
+│   └── AddRecipeForm/
+│       ├── AddRecipeForm.jsx
+│       └── AddRecipeForm.module.css
 ├── App.jsx
 └── main.jsx
 ```
@@ -243,7 +248,7 @@ useEffect(() => {
 
 **What to build:**
 - Extract all favorites logic into a custom hook `useFavorites`
-- A form on the home page to add a new recipe to the list
+- A dedicated page (e.g. route `/add`) with a form to add a new recipe to the list — keep the home page focused on browsing and filtering
 
 **useFavorites hook:**
 

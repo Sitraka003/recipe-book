@@ -1,14 +1,19 @@
 import { useState, useMemo } from 'react'
+import { Link } from 'react-router-dom'
 import styles from './Home.module.css'
 import RecipeList from '../components/RecipeList/RecipeList.jsx'
 import SearchBar from '../components/SearchBar/SearchBar.jsx'
 import IngredientFilter from '../components/IngredientFilter/IngredientFilter.jsx'
 
 export default function Home({ recipes, favorites, onToggleFavorite }) {
-  const [orderedRecipes, setOrderedRecipes] = useState(recipes)
+  const [orderReversed, setOrderReversed] = useState(false)
   const [searchText, setSearchText] = useState('')
   const [selectedIngredients, setSelectedIngredients] = useState([])
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false)
+
+  const orderedRecipes = useMemo(() => {
+    return orderReversed ? [...recipes].reverse() : recipes
+  }, [recipes, orderReversed])
 
   const allIngredients = [...new Set(recipes.flatMap((r) => r.ingredients))].sort()
 
@@ -28,7 +33,7 @@ export default function Home({ recipes, favorites, onToggleFavorite }) {
   ])
 
   function handleToggleOrder() {
-    setOrderedRecipes((prev) => [...prev].reverse())
+    setOrderReversed((r) => !r)
   }
 
   function handleToggleIngredient(ingredient) {
@@ -44,13 +49,18 @@ export default function Home({ recipes, favorites, onToggleFavorite }) {
       <header className={styles.header}>
         <div className={styles.headerRow}>
           <h1 className={styles.title}>Recipe Book</h1>
-          <button
-            type="button"
-            className={styles.toggle}
-            onClick={handleToggleOrder}
-          >
-            Reverse order
-          </button>
+          <div className={styles.headerActions}>
+            <Link className={styles.addLink} to="/add">
+              Add recipe
+            </Link>
+            <button
+              type="button"
+              className={styles.toggle}
+              onClick={handleToggleOrder}
+            >
+              Reverse order
+            </button>
+          </div>
         </div>
       </header>
       <main className={styles.main}>

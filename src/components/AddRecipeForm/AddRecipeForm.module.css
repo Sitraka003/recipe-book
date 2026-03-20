@@ -1,0 +1,74 @@
+.root {
+  width: 100%;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  max-width: 32rem;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #5c5348;
+}
+
+.input,
+.textarea {
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid #c9c2b6;
+  background: #fff;
+  width: 100%;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 5rem;
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: #6b645a;
+  box-shadow: 0 0 0 2px rgb(107 100 90 / 0.2);
+}
+
+.error {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #9b2226;
+}
+
+.submit {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  align-self: flex-start;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #2d6a4f;
+  background: #2d6a4f;
+  color: #fff;
+  cursor: pointer;
+}
+
+.submit:hover {
+  filter: brightness(1.05);
+}
+
+.submit:focus-visible {
+  outline: 2px solid #6b645a;
+  outline-offset: 2px;
+}
