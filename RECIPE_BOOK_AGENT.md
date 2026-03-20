@@ -28,7 +28,8 @@ src/
 ├── data/
 │   └── recipes.json
 ├── hooks/
-│   └── useFavorites.js
+│   ├── useFavorites.js
+│   └── useRecipes.js
 ├── pages/
 │   ├── Home.jsx
 │   ├── Home.module.css
@@ -301,6 +302,7 @@ export function useFavorites() {
 - **GET `/api/recipes/:id`** — return one recipe by `id`, or **404** JSON if missing
 - **POST `/api/recipes`** — create a recipe (validate at least `name` and non-empty `ingredients` array), assign a new `id`, **prepend** to the stored list, persist to disk, respond with **201** and the created object
 - **Vite dev proxy** — forward `/api` to the Express port so the React app can use `fetch('/api/...')` without CORS issues during development
+- A **`useRecipes`** hook in the client can wrap all recipe HTTP calls (`GET` all, `GET` one, `POST` create) so `App` stays thin
 
 **How to run:**
 - API only: `npm run server` (default port **3001**)
